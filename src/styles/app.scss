@@ -1,0 +1,84 @@
+// Variables
+$primary: #3d195b;
+$accent: #00ff85;
+$dark-bg: #1a1a2e;
+$dark-card: #16213e;
+$dark-text: #e0e0e0;
+
+// Base
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+// Navbar
+.navbar-custom {
+  background: $primary;
+  .brand { color: #fff; font-weight: 700; text-decoration: none; &:hover { color: $accent; } }
+  .dark-toggle { color: #fff; border: 1px solid rgba(255,255,255,0.3); &:hover { background: rgba(255,255,255,0.1); } }
+}
+
+// League selector
+.league-selector {
+  .btn-primary { background: $primary; border-color: $primary; }
+  .btn-outline-primary { color: $primary; border-color: $primary; &:hover { background: $primary; color: #fff; } }
+}
+
+// Standings
+.standings-card {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.standings-title {
+  background: $primary;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  font-size: 1.1rem;
+}
+.standings-table {
+  .team-cell { display: flex; align-items: center; white-space: nowrap; }
+  thead th { background: #e8dff0; font-size: 0.85rem; }
+}
+
+// Fixture cards
+.fixture-card {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  .card-header { background: $primary; color: #fff; }
+  .team-home { text-align: right; flex: 1; }
+  .team-away { text-align: left; flex: 1; }
+}
+
+// Footer
+.app-footer {
+  background: $primary;
+  color: rgba(255,255,255,0.8);
+  a { color: $accent; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+// Dark mode
+[data-theme='dark'] {
+  body, & { background: $dark-bg; color: $dark-text; }
+
+  .standings-card { box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+  .standings-table {
+    color: $dark-text;
+    thead th { background: $dark-card; color: $dark-text; }
+    tbody tr { &:nth-of-type(odd) { background: rgba(255,255,255,0.03); } }
+    --bs-table-striped-bg: rgba(255,255,255,0.04);
+    --bs-table-hover-bg: rgba(255,255,255,0.07);
+  }
+
+  .fixture-card {
+    background: $dark-card; border-color: rgba(255,255,255,0.1);
+    .list-group-item { background: $dark-card; color: $dark-text; border-color: rgba(255,255,255,0.08); }
+  }
+
+  .league-selector {
+    .btn-outline-primary { color: $accent; border-color: $accent; &:hover { background: $accent; color: $dark-bg; } }
+    .btn-primary { background: $accent; border-color: $accent; color: $dark-bg; }
+  }
+
+  .alert-danger { background: #4a1a1a; border-color: #6b2020; color: #ff8a8a; }
+}
