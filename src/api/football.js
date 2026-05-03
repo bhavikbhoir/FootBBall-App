@@ -31,6 +31,6 @@ export async function fetchScorers(leagueCode, limit = 10) {
 }
 
 export async function fetchMatches(leagueCode, matchday) {
-  const data = await apiFetch({ type: 'matches', league: leagueCode, matchday });
+  const data = await apiFetch({ type: 'competition-matches', league: leagueCode, matchday });
   return data.matches || [];
 }
